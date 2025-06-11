@@ -42,6 +42,7 @@ class CalculateDelivery extends FormRequest
             'offers' => 'array',
             'offers.*' => 'json|nullable',
             'address' => 'string',
+            'force' => 'boolean',
         ];
     }
 

@@ -26,6 +26,11 @@ class DeliveryController extends Controller
 
         $cacheKey = md5( base64_encode( serialize( $deliveryRequestAdapter->toArray() ) ) );
 
+        if ( $request->input( 'force' ) ) {
+
+            Cache::forget( $cacheKey );
+        }
+
         $response = Cache::get( $cacheKey );
 
         if ( $response ) {

@@ -15,7 +15,7 @@ class DeliveryClient
         $this->client = new \GuzzleHttp\Client( [
 
             'base_uri' => $baseUri,
-            'timeout'  => 2.0,
+            'timeout'  => 5.0,
         ] );
 
         $this->key = $key;
