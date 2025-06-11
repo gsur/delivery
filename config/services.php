@@ -35,4 +35,32 @@ return [
         ],
     ],
 
+    'delivery' => [
+
+        'base_uri' => env('ESHOPLOGISTIC_BASE_URI' ),
+        'key' => env('ESHOPLOGISTIC_KEY'),
+
+        //Возможна custom-*** доставка, не реализовано
+        'services' => [
+            'sdek' => 'СДЭК',
+//            'dpd' => 'DPD',
+//            'delline' => 'Деловые линии',
+//            'energija' => 'Энергия',
+//            'pecom' => 'ПЭК',
+//            'iml' => 'IML',
+//            'kit' => 'КИТ',
+//            'zde' => 'ЗДЭ',
+//            'ozon' => 'OZON',
+//            'baikal' => 'Байкал Сервис',
+//            'vozovoz' => 'Возовоз',
+//            'boxberry' => 'Boxberry',
+//            'fivepost' => 'FivePost',
+//            'pickpoint' => 'PickPoint',
+//            'sberlogistics' => 'СберЛогистика',
+//            'grastin' => 'Грастин',
+//            'halva' => 'Халва',
+//            'magnit' => 'Магнит',
+        ]
+    ],
+
 ];
