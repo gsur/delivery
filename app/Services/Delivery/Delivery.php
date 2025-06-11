@@ -16,6 +16,12 @@ class Delivery
         $this->services = $services;
     }
 
+    /**
+     * Получаем список доступных услуг доставки и их стоимость по каждому сервису, указанному в настройках.
+     *
+     * @param DeliveryRequestAdapter $deliveryRequestAdapter
+     * @return array
+     */
     public function getDeliveryContent( DeliveryRequestAdapter $deliveryRequestAdapter ) : array {
 
         $deliveryServiceResponse = [];

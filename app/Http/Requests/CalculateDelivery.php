@@ -44,4 +44,10 @@ class CalculateDelivery extends FormRequest
             'address' => 'string',
         ];
     }
+
+    public function wantsJson()
+    {
+        // Возвращаем true, чтобы указать, что запрос ожидает JSON-ответ
+        return true;
+    }
 }
