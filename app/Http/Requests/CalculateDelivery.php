@@ -49,6 +49,6 @@ class CalculateDelivery extends FormRequest
     public function wantsJson()
     {
         // Возвращаем true, чтобы указать, что запрос ожидает JSON-ответ
-        return true;
+        return false;
     }
 }

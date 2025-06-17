@@ -35,6 +35,11 @@ class Delivery
 
                     'service' => $serviceName,
                     'result' => $response,
+                    'image' => isset( $response[ 'terminals' ] ) ?
+                                    ( isset( $response[ 'terminals' ][ 0 ] ) ?
+                                        ( $response[ 'terminals' ][ 0 ][ 'image' ] ?? null ) :
+                                    null ) :
+                                null,
                 ];
 
             } catch ( \Exception $e ) {
@@ -43,6 +48,7 @@ class Delivery
 
                     'service' => $serviceName,
                     'result' => $e->getMessage(),
+                    'image' => null,
                 ];
 
                 continue;
