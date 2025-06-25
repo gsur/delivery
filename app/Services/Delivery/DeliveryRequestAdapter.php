@@ -28,6 +28,9 @@ class DeliveryRequestAdapter
 
     protected string|int $to;
     protected string|int $weight;
+
+    protected string $service;
+
     protected int $count;
     protected int|float|null $price;
     protected ?string $dimensions;
@@ -48,6 +51,7 @@ class DeliveryRequestAdapter
     function __construct(
         string|int $to,
         string|int $weight,
+        string $service,
         int $count = 1,
         int|float|null $price = null,
         ?string $dimensions = null,
@@ -66,6 +70,7 @@ class DeliveryRequestAdapter
     ) {
         $this->to = $to;
         $this->weight = $weight;
+        $this->service = $service;
         $this->count = $count;
         $this->price = $price;
         $this->dimensions = $dimensions;
@@ -85,5 +90,14 @@ class DeliveryRequestAdapter
     public function toArray(): array
     {
         return get_object_vars($this);
+    }
+
+    public function __get($name)
+    {
+        if (property_exists($this, $name)) {
+            return $this->$name;
+        }
+
+        throw new \Exception("Property {$name} does not exist in " . __CLASS__);
     }
 }

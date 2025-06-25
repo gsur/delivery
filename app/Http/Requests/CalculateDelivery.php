@@ -25,6 +25,7 @@ class CalculateDelivery extends FormRequest
             //Обязательные параметры
             'to' => 'required|string',
             'weight' => 'required|numeric',
+            'service' => 'required|string|in:' . implode(',',  array_keys( config('services.delivery.services', [] ) ) ),
 
             //Необязательные параметры
             'count' => 'numeric|min:1',

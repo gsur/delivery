@@ -16,6 +16,7 @@ class DeliveryController extends Controller
 
             to: $request->input( 'to' ),
             weight: $request->input( 'weight' ),
+            service: $request->input( 'service' ),
             count: $request->input( 'count', 1 ),
             price: $request->input( 'price' ),
             dimensions: $request->input( 'dimensions' ),

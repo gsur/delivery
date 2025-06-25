@@ -24,38 +24,29 @@ class Delivery
      */
     public function getDeliveryContent( DeliveryRequestAdapter $deliveryRequestAdapter ) : array {
 
-        $deliveryServiceResponse = [];
+        try {
+            $response = $this->deliveryClient->calculateRequest( $deliveryRequestAdapter );
 
-        foreach ( $this->services as $serviceCode => $serviceName ) {
+            return [
 
-            try {
-                $response = $this->deliveryClient->calculateRequest( $deliveryRequestAdapter, $serviceCode );
+                'service' => $this->services[ $deliveryRequestAdapter->service ],
+                'result' => $response,
+                'image' => isset( $response[ 'terminals' ] ) ?
+                                ( isset( $response[ 'terminals' ][ 0 ] ) ?
+                                    ( $response[ 'terminals' ][ 0 ][ 'image' ] ?? null ) :
+                                null ) :
+                            null,
+            ];
 
-                $deliveryServiceResponse[ $serviceCode ] = [
+        } catch ( \Exception $e ) {
 
-                    'service' => $serviceName,
-                    'result' => $response,
-                    'image' => isset( $response[ 'terminals' ] ) ?
-                                    ( isset( $response[ 'terminals' ][ 0 ] ) ?
-                                        ( $response[ 'terminals' ][ 0 ][ 'image' ] ?? null ) :
-                                    null ) :
-                                null,
-                ];
+            return [
 
-            } catch ( \Exception $e ) {
-
-                $deliveryServiceResponse[ $serviceCode ] = [
-
-                    'service' => $serviceName,
-                    'result' => $e->getMessage(),
-                    'image' => null,
-                ];
-
-                continue;
-            }
+                'service' => '',
+                'result' => 'Ошибка при получении данных доставки',
+                'image' => null,
+            ];
         }
-
-        return $deliveryServiceResponse;
     }
 
 }
