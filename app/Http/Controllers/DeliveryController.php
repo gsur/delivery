@@ -17,12 +17,14 @@ class DeliveryController extends Controller
             to: $request->input( 'to' ),
             weight: $request->input( 'weight' ),
             service: $request->input( 'service' ),
+            dimensions: $request->input( 'dimensions' ),
             count: $request->input( 'count', 1 ),
             price: $request->input( 'price' ),
-            dimensions: $request->input( 'dimensions' ),
             payment: $request->input( 'payment' ),
             offers: $request->input( 'offers' ),
-            address: $request->input( 'address' )
+            address: $request->input( 'address' ),
+//            cache: false,
+            from: env( 'DELIVERY_FROM', '' ),
         );
 
         $cacheKey = md5( base64_encode( serialize( $deliveryRequestAdapter->toArray() ) ) );

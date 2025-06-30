@@ -50,11 +50,11 @@ class DeliveryRequestAdapter
 
     function __construct(
         string|int $to,
-        string|int $weight,
+        float|int $weight,
         string $service,
+        string $dimensions,
         int $count = 1,
         int|float|null $price = null,
-        ?string $dimensions = null,
         ?string $payment = null,
         ?array $offers = null,
         ?string $address = null,
@@ -69,11 +69,11 @@ class DeliveryRequestAdapter
         bool $debug = false
     ) {
         $this->to = $to;
-        $this->weight = $weight;
+        $this->weight = ( int ) ceil( $weight );
         $this->service = $service;
         $this->count = $count;
         $this->price = $price;
-        $this->dimensions = $dimensions;
+        $this->dimensions = $this->formatDimensions( $dimensions ); // Форматируем размеры, если они указаны
         $this->payment = $payment;
         $this->offers = is_array( $offers ) ? json_encode( $offers ) : null;
         $this->address = $address;
@@ -85,6 +85,24 @@ class DeliveryRequestAdapter
         $this->package = implode( ',', $package );
         $this->terminas = $terminas ? 1 : 0;
         $this->debug = $debug ? 1 : 0;
+    }
+
+    private function formatDimensions( string $dimensions ): string
+    {
+        //Преобразуем формат "длина*ширина*высота" в целые числа
+        $parts = explode( '*', $dimensions );
+
+        if ( count( $parts ) !== 3) {
+
+            throw new \InvalidArgumentException('Dimensions must be in the format "length*width*height".');
+        }
+
+        $formattedParts = array_map( function ( $part ) {
+
+            return ( int ) $part;
+        }, $parts );
+
+        return implode('*', $formattedParts);
     }
 
     public function toArray(): array

@@ -26,12 +26,12 @@ class CalculateDelivery extends FormRequest
             'to' => 'required|string',
             'weight' => 'required|numeric',
             'service' => 'required|string|in:' . implode(',',  array_keys( config('services.delivery.services', [] ) ) ),
+            // Формат: "длина*ширина*высота" указан в сантиметрах, например "100*50*30"
+            'dimensions' => 'required|regex:/^\d+\*\d+\*\d+$/',
 
             //Необязательные параметры
             'count' => 'numeric|min:1',
             'price' => 'numeric',
-                // Формат: "длина*ширина*высота"
-            'dimensions' => 'regex:/^\d+\*\d+\*\d+$/',
                 /**
                  * card (карта)
                  * cash (наличные)
