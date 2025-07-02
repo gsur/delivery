@@ -25,7 +25,7 @@ class Delivery
     public function getDeliveryContent( DeliveryRequestAdapter $deliveryRequestAdapter ) : array {
 
         try {
-            $response = $this->deliveryClient->calculateRequest( $deliveryRequestAdapter );
+            $response = $this->deliveryClient->calculateRequest( $deliveryRequestAdapter->toArray() );
 
             return [
 

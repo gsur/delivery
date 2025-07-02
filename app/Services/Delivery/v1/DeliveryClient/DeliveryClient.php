@@ -2,7 +2,6 @@
 
 namespace App\Services\Delivery\v1\DeliveryClient;
 
-use App\Services\Delivery\DeliveryRequestAdapter;
 
 class DeliveryClient
 {
@@ -25,22 +24,21 @@ class DeliveryClient
      * https://eshoplogistic.ru/developers/documentation/api/methods/delivery-calculation.html
      * Отправляем запрос на расчёт стоимости доставки.
      *
-     * @param DeliveryRequestAdapter $deliveryRequestAdapter
+     * @param array $params
      * @return array|string
      * @throws \GuzzleHttp\Exception\GuzzleException
      */
-    public function calculateRequest(DeliveryRequestAdapter $deliveryRequestAdapter ) : array|string
+    public function calculateRequest( array $params ) : array|string
     {
 
         try {
 
             $deliveryServiceResponse = $this->client->request('POST', '/delivery/calculation', [
 
-                'form_params' => array_merge(
-                    [
+                'form_params' => array_merge( $params, [
+
                         'key' => $this->key,
-                    ],
-                    $deliveryRequestAdapter->toArray() ),
+                    ] ),
             ] );
         } catch (\Exception $e) {
 
