@@ -24,16 +24,16 @@ class DeliveryController extends Controller
             offers: $request->input( 'offers' ),
             address: $request->input( 'address' ),
             cache: false,
-//            from: env( 'DELIVERY_FROM', '' ),
-        debug: true
+            from: env( 'DELIVERY_FROM', '' ),
+//            debug: true
         );
 
         $cacheKey = md5( base64_encode( serialize( $deliveryRequestAdapter->toArray() ) ) );
 
-//        if ( $request->input( 'force' ) ) {
+        if ( $request->input( 'force' ) ) {
 
             Cache::forget( $cacheKey );
-//        }
+        }
 
         $response = Cache::get( $cacheKey );
 
